@@ -1,0 +1,6 @@
+{
+  "version": "3.6",
+  "title": "Fooocus2026",
+  "description": "A personal fork of lllyasviel/Fooocus v2.5.5 with quality-of-life features: Save Preset, CivitAI Model Settings, LoRA trigger words, Embeddings panel, Wildcards editor, Vary-with-aspect-ratio, Custom Resolution, Asset Browser, Restart UI button.",
+  "icon": "icon.png"
+}
