@@ -1,3 +1,24 @@
+// =============================================================================
+// Fooocus2026 - Pinokio installer
+//
+// Known footguns documented inline:
+//
+//   1. uv hardlink-cache + Windows file-lock leaves a Frankenstein numpy
+//      install when transitive deps (opencv, transformers, rembg, scipy,
+//      onnxruntime, timm) momentarily pull numpy 2.x before the 1.26.4 pin
+//      is applied. Symptom at runtime:
+//        ModuleNotFoundError: No module named 'numpy._expired_attrs_2_0'
+//      We do a hard cleanup + plain-pip reinstall of numpy at the end. Plain
+//      pip COPIES files instead of hardlinking from the uv cache, which
+//      fixes the corruption for good.
+//
+//   2. Gradio 3.41.2 is incompatible with starlette >= 0.40 (signature
+//      change of TemplateResponse). starlette 1.0.0 / fastapi 0.115+ crash
+//      all HTTP requests with TypeError: unhashable type: 'dict'. The pins
+//      fastapi==0.112.4 / starlette==0.38.6 live in requirements_versions
+//      upstream - no patching needed here as long as that file is correct.
+// =============================================================================
+
 module.exports = {
   requires: {
     bundle: "ai"
@@ -8,28 +29,6 @@ module.exports = {
       params: {
         message: [
           "git clone https://github.com/mikecastrodemaria/Fooocus2026 app"
-        ]
-      }
-    },
-    // ---------------------------------------------------------------------
-    // FIX numpy._expired_attrs_2_0 (Windows + uv cache race)
-    //
-    // On installe numpy 1.26.4 AVANT torch et AVANT les requirements pour
-    // que la contrainte du requirements_versions.txt soit déjà satisfaite
-    // quand uv résout les dépendances transitives de transformers, opencv,
-    // rembg, onnxruntime, scipy, timm... Sans ça, uv tire numpy 2.x en
-    // transitoire, puis tente d'écraser avec 1.26.4 — l'overwrite Windows
-    // échoue partiellement (file lock du __init__.py) et laisse un mix de
-    // fichiers numpy 1.x/2.x. Résultat à l'import :
-    //   ModuleNotFoundError: No module named 'numpy._expired_attrs_2_0'
-    // ---------------------------------------------------------------------
-    {
-      method: "shell.run",
-      params: {
-        venv: "env",
-        path: "app",
-        message: [
-          "uv pip install numpy==1.26.4"
         ]
       }
     },
@@ -49,15 +48,12 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          // --no-cache neutralise le bug uv qui place des fichiers du cache
-          // sans toujours respecter le file-lock Windows pendant l'overwrite.
-          "uv pip install -r requirements_versions.txt --no-cache",
+          "uv pip install -r requirements_versions.txt",
           "uv pip install pygit2==1.15.1",
-          // Filet de sécurité : si un paquet du requirements a malgré tout
-          // tiré numpy 2.x en transitoire, on remet la 1.26.4 propre AVANT
-          // que launch.py ne l'importe. --no-deps pour ne pas toucher au
-          // reste de l'arbre.
-          "uv pip install --force-reinstall --no-deps numpy==1.26.4"
+          "python -m pip uninstall -y numpy",
+          "python -c \"import shutil, os, site, glob; sp=site.getsitepackages()[0]; shutil.rmtree(os.path.join(sp,'numpy'), ignore_errors=True); [shutil.rmtree(p, ignore_errors=True) for p in glob.glob(os.path.join(sp,'numpy-*.dist-info'))]; print('numpy residual cleaned in', sp)\"",
+          "python -m pip install --no-cache-dir numpy==1.26.4",
+          "python -c \"import numpy; print('numpy OK:', numpy.__version__, '@', numpy.__file__)\""
         ]
       }
     },
