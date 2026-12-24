@@ -1,7 +1,7 @@
 const path = require('path')
 module.exports = {
   version: "7.0",
-  title: "Fooocus2026",
+  title: "crispz-sdxl",
   description: "A personal fork of lllyasviel/Fooocus v2.5.5 with quality-of-life features: Save Preset, CivitAI Model Settings, LoRA trigger words, Embeddings panel, Wildcards editor, Vary-with-aspect-ratio, Custom Resolution, Asset Browser, Restart UI button.",
   icon: "icon.png",
   menu: async (kernel, info) => {

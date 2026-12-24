@@ -1,10 +1,16 @@
-# Fooocus2026 — Pinokio launcher
+# crispz-sdxl — Pinokio launcher (formerly Fooocus2026)
 
-A 1-click Pinokio launcher for [Fooocus2026](https://github.com/mikecastrodemaria/Fooocus2026), a personal fork of [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) v2.5.5 with quality-of-life features.
+A 1-click Pinokio launcher for [crispz-sdxl](https://github.com/mikecastrodemaria/crispz-sdxl), a personal fork of [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) v2.5.5 with quality-of-life features.
+
+## Renamed from Fooocus2026
+
+crispz-sdxl is Fooocus2026 under a new name: the SDXL member of the crispz family. The app and this launcher keep their history, and the old GitHub addresses redirect here. The reasons are in the [crispz-sdxl readme](https://github.com/mikecastrodemaria/crispz-sdxl#readme).
+
+**Already installed?** There is nothing to reinstall: **Update** keeps working through the redirect.
 
 ## What it does
 
-Installs and runs Fooocus2026 in a self-contained virtual environment under Pinokio, with cross-platform PyTorch installation (NVIDIA / AMD / Apple Silicon / Intel / CPU) and shared model folders that can be deduplicated across other Fooocus / SD WebUI installs.
+Installs and runs crispz-sdxl in a self-contained virtual environment under Pinokio, with cross-platform PyTorch installation (NVIDIA / AMD / Apple Silicon / Intel / CPU) and shared model folders that can be deduplicated across other Fooocus / SD WebUI installs.
 
 ### Fork-specific features (vs upstream Fooocus 2.5.5)
 
@@ -20,8 +26,8 @@ Installs and runs Fooocus2026 in a self-contained virtual environment under Pino
 ## How to use
 
 1. Install Pinokio: https://pinokio.computer
-2. Drop this folder into `PINOKIO_HOME/api/fooocus2026`, or install it from the Pinokio "Discover" tab once published.
-3. Open Pinokio, find **Fooocus2026** in the dashboard, click **Install** and wait for setup to finish.
+2. Drop this folder into `PINOKIO_HOME/api/crispz-sdxl.pinokio`, or install it from the Pinokio "Discover" tab once published.
+3. Open Pinokio, find **crispz-sdxl** in the dashboard, click **Install** and wait for setup to finish.
 4. Click **Start**. When the Gradio server comes up, click **Open Web UI** to go to the generator.
 
 The first launch downloads the SDXL base + refiner checkpoints into `app/models/checkpoints/`, which can take a while.
@@ -29,14 +35,14 @@ The first launch downloads the SDXL base + refiner checkpoints into `app/models/
 ## Menu actions
 
 - **Start** — launches `python launch.py` inside the managed `env` venv. The launcher captures the URL printed by Gradio and exposes it as **Open Web UI**.
-- **Install** — `git clone` the Fooocus2026 repo into `app/`, install PyTorch for the detected platform/GPU, then `uv pip install -r requirements_versions.txt`.
+- **Install** — `git clone` the crispz-sdxl repo into `app/`, install PyTorch for the detected platform/GPU, then `uv pip install -r requirements_versions.txt`.
 - **Update** — `git pull` the launcher folder and the `app/` repo.
 - **Save Disk Space** — links the Python venv across compatible peer installs (Fooocus, A1111, Forge, ComfyUI) to deduplicate large library files.
 - **Reset** — deletes the `app/` folder so a clean install can be triggered.
 
 ## Manual / API access
 
-Once Fooocus2026 is running, it exposes the standard Fooocus Gradio API on the same URL surfaced by the **Open Web UI** menu item (default `http://127.0.0.1:7865`).
+Once crispz-sdxl is running, it exposes the standard Fooocus Gradio API on the same URL surfaced by the **Open Web UI** menu item (default `http://127.0.0.1:7865`).
 
 ### Python
 
@@ -90,6 +96,6 @@ curl -X POST http://127.0.0.1:7865/run/predict \
 
 ## Credits
 
-- Fooocus2026 fork: [@mikecastrodemaria](https://github.com/mikecastrodemaria)
+- crispz-sdxl (formerly Fooocus2026): [@mikecastrodemaria](https://github.com/mikecastrodemaria)
 - Upstream Fooocus: [@lllyasviel](https://github.com/lllyasviel/Fooocus)
 - Original Fooocus Pinokio launcher pattern: [cocktailpeanut/fooocus.pinokio](https://github.com/cocktailpeanut/fooocus.pinokio)

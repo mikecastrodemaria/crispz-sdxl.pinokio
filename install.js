@@ -1,5 +1,5 @@
 // =============================================================================
-// Fooocus2026 - Pinokio installer
+// crispz-sdxl (formerly Fooocus2026) - Pinokio installer
 //
 // Known footguns documented inline:
 //
@@ -28,7 +28,7 @@ module.exports = {
       method: "shell.run",
       params: {
         message: [
-          "git clone https://github.com/mikecastrodemaria/Fooocus2026 app"
+          "git clone https://github.com/mikecastrodemaria/crispz-sdxl app"
         ]
       }
     },
